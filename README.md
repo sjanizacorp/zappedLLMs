@@ -14,7 +14,9 @@
 
 *Find the latest abliterated open-weight models across the internet, rank them automatically for your exact machine, scan them statically for supply-chain threats before they ever touch your runtime, install them straight into your local engine, and chat with them locally — all from one clean desktop studio.*
 
-**Author:** Shahryar Jahangir · **Company:** Aniza Inc.
+**Author:** Shahryar Jahangir · **Company:** [Aniza Inc.](https://www.aniza.com)
+
+<a href="https://www.aniza.com"><img src="assets/aniza-badge.png" alt="Aniza Inc." height="36" /></a>
 
 </div>
 
