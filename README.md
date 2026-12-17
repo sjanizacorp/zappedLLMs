@@ -7,7 +7,7 @@
 **Hardware-Aware Abliterated Model Discovery · Inline `myLLMguard` Security Vetting · Engine-Native Installer · Local Streaming Chat Workbench**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v0.1.0-d97706.svg)](https://github.com/sjanizacorp/zappedLLMs/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/badge/Release-v0.2.0-d97706.svg)](https://github.com/sjanizacorp/zappedLLMs/releases/tag/v0.2.0)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Linux%20%7C%20Windows-0891b2.svg)](#download--install)
 [![Security](https://img.shields.io/badge/Security-Inline%20myLLMguard-ef4444.svg)](#inline-myllmguard-security-gate)
 [![100% Local](https://img.shields.io/badge/Runtime-100%25%20Local%20%C2%B7%20Zero%20Cloud%20Lock--in-141518.svg)](#what-is-zappedllms)
@@ -89,17 +89,17 @@ Inspect your machine's real CPU, GPU/Unified Memory, Safe LLM Memory Budget, dis
 
 ## Download & Install
 
-Download the latest user distribution for your operating system from **[GitHub Releases (`v0.1.0`)](https://github.com/sjanizacorp/zappedLLMs/releases/tag/v0.1.0)**:
+Download the latest user distribution for your operating system from **[GitHub Releases (`v0.2.0`)](https://github.com/sjanizacorp/zappedLLMs/releases/tag/v0.2.0)**:
 
 | Platform | Package | Requirements |
 | :--- | :--- | :--- |
-| **macOS (Apple Silicon)** | [`zappedLLMs-0.1.0-macOS-arm64.dmg`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.1.0/zappedLLMs-0.1.0-macOS-arm64.dmg) *(or [`.zip`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.1.0/zappedLLMs-0.1.0-macOS-arm64.zip))* | Standalone native `.app` — no Python required |
-| **Linux** | [`zappedLLMs-0.1.0-linux-user.tar.gz`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.1.0/zappedLLMs-0.1.0-linux-user.tar.gz) | Python 3.9+ |
-| **Windows** | [`zappedLLMs-0.1.0-windows-user.zip`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.1.0/zappedLLMs-0.1.0-windows-user.zip) | Python 3.9+ |
-| **Checksums** | [`SHA256SUMS.txt`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.1.0/SHA256SUMS.txt) | Verify download integrity |
+| **macOS (Apple Silicon)** | [`zappedLLMs-0.2.0-macOS-arm64.dmg`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.2.0/zappedLLMs-0.2.0-macOS-arm64.dmg) *(or [`.zip`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.2.0/zappedLLMs-0.2.0-macOS-arm64.zip))* | Standalone native `.app` — no Python required |
+| **Linux** | [`zappedLLMs-0.2.0-linux-user.tar.gz`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.2.0/zappedLLMs-0.2.0-linux-user.tar.gz) | Python 3.9+ |
+| **Windows** | [`zappedLLMs-0.2.0-windows-user.zip`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.2.0/zappedLLMs-0.2.0-windows-user.zip) | Python 3.9+ |
+| **Checksums** | [`SHA256SUMS.txt`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.2.0/SHA256SUMS.txt) | Verify download integrity |
 
 ### macOS
-1. Download **`zappedLLMs-0.1.0-macOS-arm64.dmg`** (or **`.zip`**).
+1. Download **`zappedLLMs-0.2.0-macOS-arm64.dmg`** (or **`.zip`**).
 2. Either drag **`zappedLLMs.app`** into Applications, **or** use the included lifecycle scripts to install and start the background service automatically:
 ```bash
 # Install (prompts for destination folder if --installdir is omitted) and start background daemon
@@ -114,8 +114,8 @@ Download the latest user distribution for your operating system from **[GitHub R
 
 ### Linux
 ```bash
-tar -xzf zappedLLMs-0.1.0-linux-user.tar.gz
-cd zappedLLMs-0.1.0-linux
+tar -xzf zappedLLMs-0.2.0-linux-user.tar.gz
+cd zappedLLMs-0.2.0-linux
 
 # Install (prompts for destination folder if --installdir is omitted) and start background daemon
 ./install.sh --installdir ~/.local/share/zappedLLMs
@@ -126,7 +126,7 @@ cd zappedLLMs-0.1.0-linux
 ```
 
 ### Windows
-1. Extract **`zappedLLMs-0.1.0-windows-user.zip`**.
+1. Extract **`zappedLLMs-0.2.0-windows-user.zip`**.
 2. Run the included lifecycle scripts (prompts for destination folder if `--installdir` is omitted) and starts background services automatically:
 ```bat
 install.bat --installdir "%LOCALAPPDATA%\zappedLLMs"
