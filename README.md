@@ -99,21 +99,41 @@ Download the latest user distribution for your operating system from **[GitHub R
 | **Checksums** | [`SHA256SUMS.txt`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.1.0/SHA256SUMS.txt) | Verify download integrity |
 
 ### macOS
-1. Download **`zappedLLMs-0.1.0-macOS-arm64.dmg`**.
-2. Open the `.dmg` and drag **`zappedLLMs.app`** into your **Applications** folder.
-3. Launch **zappedLLMs** from Applications *(if macOS Gatekeeper prompts on first launch for an unsigned community app, right-click `zappedLLMs.app` → **Open**)*.
+1. Download **`zappedLLMs-0.1.0-macOS-arm64.dmg`** (or **`.zip`**).
+2. Either drag **`zappedLLMs.app`** into Applications, **or** use the included lifecycle scripts to install and start the background service automatically:
+```bash
+# Install (prompts for destination folder if --installdir is omitted) and start background daemon
+./install.sh --installdir ~/Applications/zappedLLMs
+
+# Check service & Ollama daemon status
+~/Applications/zappedLLMs/status.sh
+
+# Cleanly stop daemons and uninstall
+~/Applications/zappedLLMs/uninstall.sh
+```
 
 ### Linux
 ```bash
 tar -xzf zappedLLMs-0.1.0-linux-user.tar.gz
 cd zappedLLMs-0.1.0-linux
-./zappedLLMs
+
+# Install (prompts for destination folder if --installdir is omitted) and start background daemon
+./install.sh --installdir ~/.local/share/zappedLLMs
+
+# Check status or uninstall anytime
+~/.local/share/zappedLLMs/status.sh
+~/.local/share/zappedLLMs/uninstall.sh
 ```
-*(You can also copy `zappedLLMs.desktop` and `zappedllms.png` to `~/.local/share/applications/` to add zappedLLMs to your desktop launcher.)*
 
 ### Windows
 1. Extract **`zappedLLMs-0.1.0-windows-user.zip`**.
-2. Double-click **`zappedLLMs.vbs`** for a clean windowless launch *(or run **`zappedLLMs.bat`** from Command Prompt)*.
+2. Run the included lifecycle scripts (prompts for destination folder if `--installdir` is omitted) and starts background services automatically:
+```bat
+install.bat --installdir "%LOCALAPPDATA%\zappedLLMs"
+"%LOCALAPPDATA%\zappedLLMs\status.bat"
+"%LOCALAPPDATA%\zappedLLMs\uninstall.bat"
+```
+*(Or double-click **`zappedLLMs.vbs`** for a direct native window launch.)*
 
 ### Verify Download Checksums (Optional)
 ```bash
