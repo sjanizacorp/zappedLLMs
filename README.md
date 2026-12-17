@@ -75,6 +75,15 @@ Inspect your machine's real CPU, GPU/Unified Memory, Safe LLM Memory Budget, dis
 
 ---
 
+## What's New in `v0.2.0`
+
+- **Live Remote Hugging Face `myLLMguard` Pre-Flight Scan:** Fetch real upstream `tokenizer_config.json`, `config.json`, `README.md`, and the first 64 KB of `.gguf` headers directly from Hugging Face via HTTP `Range` requests and run zero-execution static analysis before downloading gigabytes of weights.
+- **Resumable Hugging Face LFS Downloads + Native `ollama create`:** Pause and resume multi-GB downloads via `.part` HTTP Range streaming and automatically register verified GGUF checkpoints directly into Ollama.
+- **Live VRAM Monitor & One-Click Unload:** Inspect models currently resident in Ollama VRAM (`ollama ps`) right inside the **System** tab and free memory in one click.
+- **Persistent OS Service & Lifecycle Scripts:** All distributions now include `install` (supporting `--installdir <path>` or interactive folder selection), `status`, and `uninstall` scripts — registering persistent **macOS `LaunchAgent`**, **Linux `systemd --user`**, and **Windows** background services (plus starting Ollama automatically if installed).
+
+---
+
 ## Key Capabilities
 
 | Capability | What You Get |
