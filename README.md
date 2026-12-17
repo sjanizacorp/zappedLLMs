@@ -109,7 +109,7 @@ Download the latest user distribution for your operating system from **[GitHub R
 
 ### macOS
 1. Download **`zappedLLMs-0.2.0-macOS-arm64.dmg`** (or **`.zip`**).
-2. Either drag **`zappedLLMs.app`** into Applications, **or** use the included lifecycle scripts to install and start the background service automatically:
+2. Either drag **`zappedLLMs.app`** into Applications, **or** use the included lifecycle scripts to install, clear the download quarantine flag, and start the background service automatically:
 ```bash
 # Install (prompts for destination folder if --installdir is omitted) and start background daemon
 ./install.sh --installdir ~/Applications/zappedLLMs
@@ -120,6 +120,13 @@ Download the latest user distribution for your operating system from **[GitHub R
 # Cleanly stop daemons and uninstall
 ~/Applications/zappedLLMs/uninstall.sh
 ```
+
+> **macOS Gatekeeper Note (Unsigned Open-Source Build):** Because this community build is not notarized with a paid Apple Developer ID yet, macOS may show *"Apple could not verify zappedLLMs.app is free of malware"* on first launch. To allow it:
+> - **Option A (Terminal — fastest):**
+>   ```bash
+>   xattr -dr com.apple.quarantine /Applications/zappedLLMs.app
+>   ```
+> - **Option B (System Settings):** Click **Done** on the popup → open **System Settings → Privacy & Security** → scroll to Security → click **Open Anyway** next to `zappedLLMs.app`.
 
 ### Linux
 ```bash
