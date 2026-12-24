@@ -7,7 +7,7 @@
 **Hardware-Aware Abliterated Model Discovery · Inline `myLLMguard` Security Vetting · Engine-Native Installer · Local Streaming Chat Workbench**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v0.3.2-d97706.svg)](https://github.com/sjanizacorp/zappedLLMs/releases/tag/v0.3.2)
+[![Release](https://img.shields.io/badge/Release-v0.4.0-d97706.svg)](https://github.com/sjanizacorp/zappedLLMs/releases/tag/v0.4.0)
 [![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Linux%20%7C%20Windows-0891b2.svg)](#download--install)
 [![Security](https://img.shields.io/badge/Security-Inline%20myLLMguard-ef4444.svg)](#inline-myllmguard-security-gate)
 [![100% Local](https://img.shields.io/badge/Runtime-100%25%20Local%20%C2%B7%20Zero%20Cloud%20Lock--in-141518.svg)](#what-is-zappedllms)
@@ -75,14 +75,13 @@ Inspect your machine's real CPU, GPU/Unified Memory, Safe LLM Memory Budget, dis
 
 ---
 
-## What's New in `v0.3.2`
+## What's New in `v0.4.0`
 
-- **Upgraded to `myLLMguard v0.2.10` Engine:**
-  - **Native Pre-Download Hugging Face Hub Scanning (`hf://org/repo`):** Inspect any remote Hugging Face repository before downloading multi-GB weights — fetches configs, chat templates, Python scripts, and READMEs, peeks `.gguf` & `.safetensors` headers via 256 KiB HTTP `Range` requests, flags legacy pickle `.bin`/`.pt` weights, and displays the **Live Security Checks** log inline.
-  - **Local Model Store Auto-Discovery & One-Click Scan Chips:** Automatically detects `~/.ollama/models`, `~/.cache/huggingface/hub`, and LM Studio stores in the Security tab, resolving Ollama `sha256-...` blobs back to human-readable model names with built-in content-addressed blob mutation protection.
-  - **Hardened Static Scanners:** Pickle VM stack/memo simulation + safe ML allowlist, Jinja2 anti-obfuscation (`|attr(...)`, hex/Unicode/reverse bypass detection), and `<10 ms` report finalization.
-- **Bundled TLS CA Roots (`certifi`)** for reliable macOS standalone `.app` HTTPS scanning and archive syncing.
-- **Resumable HF LFS Downloads + Native `ollama create`**, **Live VRAM Monitor (`ollama ps`) + One-Click Unload**, and **Persistent OS Services** (`install.sh --installdir` with macOS `LaunchAgent` / Linux `systemd --user` + automatic macOS quarantine clearing, `status`, and `uninstall`).
+- **Download Transfer Mode Picker:** Choose directly in the Model Detail Drawer between **Fast Verified Package** and **Full HF Resumable Stream + `ollama create`** for multi-GB Hugging Face LFS downloads.
+- **GGUF & SafeTensors Structure Inspector Tables:** Inspect parsed GGUF & SafeTensors header validity, tensor counts, and KV metadata directly inside the **Security** tab alongside `myLLMguard v0.2.10` findings and the **Model Identity Strip**.
+- **Optional Hugging Face Access Token (`HF_TOKEN`):** Configure a masked local token in the **System** tab to unlock pre-download scanning and downloads for gated Llama/Gemma repositories (never logged or returned in plaintext).
+- **Hardened Localhost CSRF & DNS-Rebinding Protection:** Enforces strict `Host`, `Origin`, and `Sec-Fetch-Site` validation on all local `POST` endpoints (`HTTP 403` on cross-site requests).
+- **Single-Source Versioning & Full Lifecycle Scripts Across All 3 OSes:** Consistent `install` (`--installdir`), `status`, and `uninstall` scripts across macOS, Linux, and Windows native builds, backed by an in-repo regression test suite.
 
 ---
 
@@ -100,17 +99,17 @@ Inspect your machine's real CPU, GPU/Unified Memory, Safe LLM Memory Budget, dis
 
 ## Download & Install
 
-Download the latest user distribution for your operating system from **[GitHub Releases (`v0.3.2`)](https://github.com/sjanizacorp/zappedLLMs/releases/tag/v0.3.2)**:
+Download the latest user distribution for your operating system from **[GitHub Releases (`v0.4.0`)](https://github.com/sjanizacorp/zappedLLMs/releases/tag/v0.4.0)**:
 
 | Platform | Package | Requirements |
 | :--- | :--- | :--- |
-| **macOS (Apple Silicon)** | [`zappedLLMs-0.3.2-macOS-arm64.dmg`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.3.2/zappedLLMs-0.3.2-macOS-arm64.dmg) *(or [`.zip`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.3.2/zappedLLMs-0.3.2-macOS-arm64.zip))* | Standalone native `.app` — no Python required |
-| **Linux** | [`zappedLLMs-0.3.2-linux-user.tar.gz`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.3.2/zappedLLMs-0.3.2-linux-user.tar.gz) | Python 3.9+ |
-| **Windows** | [`zappedLLMs-0.3.2-windows-user.zip`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.3.2/zappedLLMs-0.3.2-windows-user.zip) | Python 3.9+ |
-| **Checksums** | [`SHA256SUMS.txt`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.3.2/SHA256SUMS.txt) | Verify download integrity |
+| **macOS (Apple Silicon)** | [`zappedLLMs-0.4.0-macOS-arm64.dmg`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.4.0/zappedLLMs-0.4.0-macOS-arm64.dmg) *(or [`.zip`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.4.0/zappedLLMs-0.4.0-macOS-arm64.zip))* | Standalone native `.app` — no Python required |
+| **Linux** | [`zappedLLMs-0.4.0-linux-user.tar.gz`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.4.0/zappedLLMs-0.4.0-linux-user.tar.gz) | Python 3.9+ |
+| **Windows** | [`zappedLLMs-0.4.0-windows-user.zip`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.4.0/zappedLLMs-0.4.0-windows-user.zip) | Python 3.9+ |
+| **Checksums** | [`SHA256SUMS.txt`](https://github.com/sjanizacorp/zappedLLMs/releases/download/v0.4.0/SHA256SUMS.txt) | Verify download integrity |
 
 ### macOS
-1. Download **`zappedLLMs-0.3.2-macOS-arm64.dmg`** (or **`.zip`**).
+1. Download **`zappedLLMs-0.4.0-macOS-arm64.dmg`** (or **`.zip`**).
 2. Either drag **`zappedLLMs.app`** into Applications, **or** use the included lifecycle scripts to install, clear the download quarantine flag, and start the background service automatically:
 ```bash
 # Install (prompts for destination folder if --installdir is omitted) and start background daemon
@@ -132,8 +131,8 @@ Download the latest user distribution for your operating system from **[GitHub R
 
 ### Linux
 ```bash
-tar -xzf zappedLLMs-0.3.2-linux-user.tar.gz
-cd zappedLLMs-0.3.2-linux
+tar -xzf zappedLLMs-0.4.0-linux-user.tar.gz
+cd zappedLLMs-0.4.0-linux
 
 # Install (prompts for destination folder if --installdir is omitted) and start background daemon
 ./install.sh --installdir ~/.local/share/zappedLLMs
@@ -144,7 +143,7 @@ cd zappedLLMs-0.3.2-linux
 ```
 
 ### Windows
-1. Extract **`zappedLLMs-0.3.2-windows-user.zip`**.
+1. Extract **`zappedLLMs-0.4.0-windows-user.zip`**.
 2. Run the included lifecycle scripts (prompts for destination folder if `--installdir` is omitted) and starts background services automatically:
 ```bat
 install.bat --installdir "%LOCALAPPDATA%\zappedLLMs"
